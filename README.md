@@ -27,7 +27,7 @@ A small Rock Paper Scissors game built with React and TypeScript.
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone <the-repository-url>
 ```
 
 ### 2. Navigate into the project
