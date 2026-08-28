@@ -1,4 +1,6 @@
-export const choices = [
+import type { Choice } from "./types";
+
+export const choices: Choice[] = [
   {
     id: 1,
     name: "paper",
