@@ -1,9 +1,27 @@
-export const RulesModal = () => {
+interface RulesModalProps {
+  onClose: () => void;
+}
+
+export const RulesModal = ({ onClose }: RulesModalProps) => {
   return (
-    <div className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8">
-      <button className="cursor-pointer rounded-lg border border-white px-8 py-2 text-sm tracking-[3px] text-white transition-all duration-200 hover:bg-white hover:text-slate-900">
-        RULES
-      </button>
+    <div className="z-90 fixed inset-0 flex items-center justify-center">
+      <div className="flex flex-col gap-10 w-fit h-fit bg-white p-8 rounded-lg">
+        <div className="flex justify-between">
+          <h1 className="text-2xl font-bold">RULES</h1>
+
+          <button onClick={onClose}>
+            <img
+              className="cursor-pointer"
+              src="../assets/images/icon-close.svg"
+              alt="close button"
+            />
+          </button>
+        </div>
+
+        <div className="">
+          <img src="../assets/images/image-rules.svg" alt="rules" />
+        </div>
+      </div>
     </div>
   );
 };

@@ -4,11 +4,11 @@ export const GameChoices = () => {
   return (
     <div className="relative h-[430px] w-[480px] max-w-[90vw]">
       {/* Connecting lines */}
-      <div className="absolute left-[120px] top-[150px] h-[210px] w-[12px] rotate-[-32deg] rounded-full bg-black/20" />
+      <div className="absolute left-[120px] top-[150px] h-[210px] w-[16px] rotate-[-32deg] rounded-full bg-black/20" />
 
-      <div className="absolute right-[120px] top-[150px] h-[210px] w-[12px] rotate-[32deg] rounded-full bg-black/20" />
+      <div className="absolute right-[120px] top-[150px] h-[210px] w-[16px] rotate-[32deg] rounded-full bg-black/20" />
 
-      <div className="absolute left-1/2 top-[110px] h-[12px] w-[210px] -translate-x-1/2 rounded-full bg-black/20" />
+      <div className="absolute left-1/2 top-[110px] h-[16px] w-[210px] -translate-x-1/2 rounded-full bg-black/20" />
 
       {choices.map((choice) => {
         return (

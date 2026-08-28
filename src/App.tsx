@@ -1,6 +1,6 @@
-import { GameChoices } from "./components/GameChoices";
+import { ChoicesShow } from "./components/ChoicesShow";
 import { Header } from "./components/Header";
-import { RulesModal } from "./components/RulesModal";
+import { RulesButton } from "./components/RulesButton";
 
 export const App = () => {
   return (
@@ -8,10 +8,10 @@ export const App = () => {
       <Header />
 
       <section className="flex min-h-[540px] items-center justify-center">
-        <GameChoices />
+        <ChoicesShow />
       </section>
 
-      <RulesModal />
+      <RulesButton />
     </main>
   );
 };
