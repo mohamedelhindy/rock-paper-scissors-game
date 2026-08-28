@@ -1,6 +1,11 @@
+import { useState } from "react";
 import { choices } from "../data";
 
-export const GameChoices = () => {
+interface GameChoicesProps {
+  clicked: () => void;
+}
+
+export const GameChoices = ({ clicked }: GameChoicesProps) => {
   return (
     <div className="relative h-[430px] w-[480px] max-w-[90vw]">
       {/* Connecting lines */}
@@ -13,6 +18,7 @@ export const GameChoices = () => {
       {choices.map((choice) => {
         return (
           <div
+            onClick={clicked}
             key={choice.id}
             className={`absolute flex h-45 w-45 cursor-pointer items-center justify-center rounded-full transition-transform duration-300 hover:scale-105 ${
               choice.name === "rock"
