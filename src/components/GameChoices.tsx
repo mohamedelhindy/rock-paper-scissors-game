@@ -4,17 +4,17 @@ export const GameChoices = () => {
   return (
     <div className="relative h-[430px] w-[480px] max-w-[90vw]">
       {/* Connecting lines */}
-      <div className="absolute left-[120px] top-[150px] h-[210px] w-[8px] rotate-[-32deg] rounded-full bg-black/20" />
+      <div className="absolute left-[120px] top-[150px] h-[210px] w-[12px] rotate-[-32deg] rounded-full bg-black/20" />
 
-      <div className="absolute right-[120px] top-[150px] h-[210px] w-[8px] rotate-[32deg] rounded-full bg-black/20" />
+      <div className="absolute right-[120px] top-[150px] h-[210px] w-[12px] rotate-[32deg] rounded-full bg-black/20" />
 
-      <div className="absolute left-1/2 top-[70px] h-[8px] w-[210px] -translate-x-1/2 rounded-full bg-black/20" />
+      <div className="absolute left-1/2 top-[110px] h-[12px] w-[210px] -translate-x-1/2 rounded-full bg-black/20" />
 
       {choices.map((choice) => {
         return (
           <div
             key={choice.id}
-            className={`absolute flex h-34 w-34 cursor-pointer items-center justify-center rounded-full transition-transform duration-300 hover:scale-105 ${
+            className={`absolute flex h-45 w-45 cursor-pointer items-center justify-center rounded-full transition-transform duration-300 hover:scale-105 ${
               choice.name === "rock"
                 ? "bottom-0 left-1/2 -translate-x-1/2 bg-red-500"
                 : choice.name === "paper"
@@ -22,8 +22,12 @@ export const GameChoices = () => {
                   : "right-0 top-8 bg-yellow-500"
             }`}
           >
-            <div className="flex h-26 w-26 items-center justify-center rounded-full bg-white shadow-lg shadow-gray-500">
-              <img src={choice.logo} alt={`${choice.name} choice`} />
+            <div className="flex h-34 w-34 items-center justify-center rounded-full bg-white shadow-lg shadow-gray-500">
+              <img
+                className="w-16 h-18"
+                src={choice.logo}
+                alt={`${choice.name} choice`}
+              />
             </div>
           </div>
         );
