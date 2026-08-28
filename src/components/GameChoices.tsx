@@ -1,11 +1,11 @@
-import { useState } from "react";
 import { choices } from "../data";
+import type { Game } from "../types";
 
 interface GameChoicesProps {
-  clicked: () => void;
+  setGame: React.Dispatch<React.SetStateAction<Game>>;
 }
 
-export const GameChoices = ({ clicked }: GameChoicesProps) => {
+export const GameChoices = ({ setGame }: GameChoicesProps) => {
   return (
     <div className="relative h-[430px] w-[480px] max-w-[90vw]">
       {/* Connecting lines */}
@@ -18,7 +18,12 @@ export const GameChoices = ({ clicked }: GameChoicesProps) => {
       {choices.map((choice) => {
         return (
           <div
-            onClick={clicked}
+            onClick={() =>
+              setGame((prev) => ({
+                ...prev,
+                playerChoice: choice,
+              }))
+            }
             key={choice.id}
             className={`absolute flex h-45 w-45 cursor-pointer items-center justify-center rounded-full transition-transform duration-300 hover:scale-105 ${
               choice.name === "rock"
