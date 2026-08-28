@@ -2,14 +2,27 @@ import { choices } from "../data";
 
 export const GameChoices = () => {
   return (
-    <div className="flex justify-center gap-8 ">
+    <div className="relative h-[430px] w-[480px] max-w-[90vw]">
+      {/* Connecting lines */}
+      <div className="absolute left-[120px] top-[150px] h-[210px] w-[8px] rotate-[-32deg] rounded-full bg-black/20" />
+
+      <div className="absolute right-[120px] top-[150px] h-[210px] w-[8px] rotate-[32deg] rounded-full bg-black/20" />
+
+      <div className="absolute left-1/2 top-[70px] h-[8px] w-[210px] -translate-x-1/2 rounded-full bg-black/20" />
+
       {choices.map((choice) => {
         return (
           <div
-            className={`flex items-center justify-center w-34 h-34 rounded-full hover:scale-97 transition-transform duration-300
-              ${choice.name === "rock" ? "bg-red-500" : choice.name === "paper" ? "bg-blue-500" : "bg-yellow-500"}`}
+            key={choice.id}
+            className={`absolute flex h-34 w-34 cursor-pointer items-center justify-center rounded-full transition-transform duration-300 hover:scale-105 ${
+              choice.name === "rock"
+                ? "bottom-0 left-1/2 -translate-x-1/2 bg-red-500"
+                : choice.name === "paper"
+                  ? "left-0 top-8 bg-blue-500"
+                  : "right-0 top-8 bg-yellow-500"
+            }`}
           >
-            <div className="flex items-center justify-center w-26 h-26 rounded-full bg-white border-shadow-lg shadow-gray-500">
+            <div className="flex h-26 w-26 items-center justify-center rounded-full bg-white shadow-lg shadow-gray-500">
               <img src={choice.logo} alt={`${choice.name} choice`} />
             </div>
           </div>

@@ -1,12 +1,19 @@
 export const Header = () => {
   return (
-    <div className="flex p-6 border-2 justify-between border-gray-500 rounded-2xl w-3/5 mx-auto">
-      <img src="../public/assets/images/logo.svg" alt="game-logo" />
+    <header className="mx-auto flex h-fit w-full max-w-3xl items-center justify-between rounded-2xl border-2 border-gray-500 px-7 py-5">
+      <img
+        className="w-auto h-28"
+        src="../public/assets/images/logo.svg"
+        alt="game-logo"
+      />
 
-      <div className="bg-white rounded-lg px-9 py-2 flex flex-col items-center justify-center">
-        <p className="text-[14px] text-blue-500">SCORE</p>
-        <p className="text-6xl text-gray-500">0</p>
+      <div className="flex flex-col items-center justify-center rounded-lg bg-white py-4 px-12">
+        <p className="text-[14px] font-medium tracking-wide text-blue-500">
+          SCORE
+        </p>
+
+        <p className="text-6xl leading-none text-gray-500">0</p>
       </div>
-    </div>
+    </header>
   );
 };
