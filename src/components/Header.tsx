@@ -10,7 +10,7 @@ interface HeaderProps {
 
 export const Header = ({ score, setScore, pickedChoice }: HeaderProps) => {
   const result =
-    pickedChoice.houseChoice !== null
+    pickedChoice.playerChoice !== null && pickedChoice.houseChoice !== null
       ? gameLogic(pickedChoice.playerChoice, pickedChoice.houseChoice)
       : null;
 
