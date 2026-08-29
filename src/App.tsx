@@ -12,6 +12,8 @@ export const App = () => {
     houseChoice: null,
   });
 
+  const [count, setCount] = useState(0);
+
   const gameStarted = (): boolean => game.playerChoice !== null;
 
   useEffect(() => {
@@ -28,11 +30,11 @@ export const App = () => {
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[radial-gradient(at_top,hsl(214,47%,23%),hsl(237,49%,15%))] px-4 pt-7">
-      <Header />
+      <Header score={count} setScore={setCount} pickedChoice={game} />
 
       <section className={`flex min-h-[540px] items-center justify-center`}>
         {gameStarted() === true ? (
-          <GameResult pickedChoice={game} />
+          <GameResult pickedChoice={game} tryAgainClicked={setGame} />
         ) : (
           <GameChoices setGame={setGame} />
         )}
