@@ -10,6 +10,10 @@ export const GameResult = ({
   pickedChoice,
   tryAgainClicked,
 }: GameResultProps) => {
+  if (pickedChoice.playerChoice === null) {
+    return null;
+  }
+
   const result =
     pickedChoice.playerChoice !== null && pickedChoice.houseChoice !== null
       ? gameLogic(pickedChoice.playerChoice, pickedChoice.houseChoice)
