@@ -48,7 +48,16 @@ export const GameResult = ({ pickedChoice }: GameResultProps) => {
         {pickedChoice.houseChoice === null ? (
           <div className="flex h-44 w-44 items-center justify-center rounded-full bg-slate-900/40 shadow-inner sm:h-52 sm:w-52 lg:h-72 lg:w-72"></div>
         ) : (
-          <div className="flex h-44 w-44 items-center justify-center rounded-full bg-white shadow-2xl duration-300 hover:scale-105 sm:h-52 sm:w-52 lg:h-72 lg:w-72">
+          <div
+            className={`flex h-44 w-44 items-center justify-center rounded-full bg-white shadow-2xl duration-300 hover:scale-105 sm:h-52 sm:w-52 lg:h-72 lg:w-72
+      ${
+        pickedChoice.houseChoice.name === "rock"
+          ? "border-[18px] border-red-500 sm:border-[20px] lg:border-[24px]"
+          : pickedChoice.houseChoice.name === "paper"
+            ? "border-[18px] border-blue-500 sm:border-[20px] lg:border-[24px]"
+            : "border-[18px] border-yellow-500 sm:border-[20px] lg:border-[24px]"
+      }`}
+          >
             <img
               className="h-16 w-16 sm:h-20 sm:w-20 lg:h-28 lg:w-28"
               src={pickedChoice.houseChoice.logo}
