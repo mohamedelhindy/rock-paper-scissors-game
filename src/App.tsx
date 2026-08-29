@@ -18,7 +18,7 @@ export const App = () => {
 
       <section className={`flex min-h-[540px] items-center justify-center`}>
         {gameStarted() === true ? (
-          <GameResult />
+          <GameResult pickedChoice={game} setPickedChoice={setGame} />
         ) : (
           <GameChoices setGame={setGame} />
         )}
