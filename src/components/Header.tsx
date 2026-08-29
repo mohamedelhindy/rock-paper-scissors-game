@@ -26,7 +26,7 @@ export const Header = ({ score, setScore, pickedChoice }: HeaderProps) => {
     <header className="mx-auto flex h-fit w-full max-w-3xl items-center justify-between rounded-2xl border-2 border-gray-500 px-7 py-5">
       <img
         className="w-auto h-28"
-        src="../public/assets/images/logo.svg"
+        src="../assets/images/logo.svg"
         alt="game-logo"
       />
 
