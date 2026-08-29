@@ -1,17 +1,10 @@
-import { choices } from "../data";
 import type { Game } from "../types";
 
 interface GameResultProps {
   pickedChoice: Game;
-  setPickedChoice: React.Dispatch<React.SetStateAction<Game>>;
 }
 
-export const GameResult = ({
-  pickedChoice,
-  setPickedChoice,
-}: GameResultProps) => {
-  const houseRandomChoice = choices[Math.floor(Math.random() * choices.length)];
-
+export const GameResult = ({ pickedChoice }: GameResultProps) => {
   return (
     <div className="grid w-full max-w-6xl grid-cols-2 items-center justify-items-center gap-x-4 gap-y-10 px-4 sm:gap-x-8 sm:px-8 lg:grid-cols-3 lg:gap-x-16 lg:gap-y-0 lg:px-6">
       <div className="flex flex-col items-center gap-6 sm:gap-8 lg:gap-10">
@@ -47,7 +40,6 @@ export const GameResult = ({
           Try Again
         </button>
       </div>
-
       <div className="flex flex-col items-center gap-6 sm:gap-8 lg:gap-10">
         <h3 className="text-base font-bold tracking-[2px] text-white sm:text-lg sm:tracking-[3px] lg:text-xl">
           THE HOUSE PICKED
@@ -59,7 +51,7 @@ export const GameResult = ({
           <div className="flex h-44 w-44 items-center justify-center rounded-full bg-white shadow-2xl duration-300 hover:scale-105 sm:h-52 sm:w-52 lg:h-72 lg:w-72">
             <img
               className="h-16 w-16 sm:h-20 sm:w-20 lg:h-28 lg:w-28"
-              src=""
+              src={pickedChoice.houseChoice.logo}
               alt="house choice"
             />
           </div>
