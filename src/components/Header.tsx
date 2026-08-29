@@ -23,19 +23,21 @@ export const Header = ({ score, setScore, pickedChoice }: HeaderProps) => {
   }, [result]);
 
   return (
-    <header className="mx-auto flex h-fit w-full max-w-3xl items-center justify-between rounded-2xl border-2 border-gray-500 px-7 py-5">
+    <header className="mx-auto flex h-fit w-full max-w-3xl items-center justify-between rounded-xl border-2 border-gray-500 px-4 py-3 sm:rounded-2xl sm:px-7 sm:py-5">
       <img
-        className="w-auto h-28"
+        className="h-16 w-auto sm:h-28 lg:h-32"
         src="../assets/images/logo.svg"
         alt="game-logo"
       />
 
-      <div className="flex flex-col items-center justify-center rounded-lg bg-white py-4 px-12">
-        <p className="text-[14px] font-medium tracking-wide text-blue-500">
+      <div className="flex h-16 w-20 flex-col items-center justify-center rounded-lg bg-white sm:h-28 sm:w-auto sm:px-8 md:px-12 lg:h-32 lg:px-14">
+        <p className="text-[10px] font-medium tracking-wide text-blue-500 sm:text-[14px]">
           SCORE
         </p>
 
-        <p className="text-6xl leading-none text-gray-500">{score}</p>
+        <p className="text-4xl leading-none text-gray-500 sm:text-6xl">
+          {score}
+        </p>
       </div>
     </header>
   );
